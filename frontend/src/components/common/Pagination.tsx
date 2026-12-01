@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 
 interface Props {
@@ -9,11 +10,12 @@ interface Props {
 }
 
 export function Pagination({ page, setPage, hasMore, pageSize = 25, total }: Props) {
+  const { t } = useTranslation();
   return (
     <div className="flex items-center justify-between gap-2 py-2">
       <div className="text-sm text-muted-foreground">
-        Página {page + 1} · {pageSize} por página
-        {typeof total === "number" && ` · ${total} registros`}
+        {t("common.page")} {page + 1} · {pageSize} {t("common.perPage")}
+        {typeof total === "number" && ` · ${total} ${t("common.records")}`}
       </div>
       <div className="flex gap-2">
         <Button
@@ -22,7 +24,7 @@ export function Pagination({ page, setPage, hasMore, pageSize = 25, total }: Pro
           disabled={page === 0}
           onClick={() => setPage(page - 1)}
         >
-          Anterior
+          {t("common.previous")}
         </Button>
         <Button
           variant="outline"
@@ -30,7 +32,7 @@ export function Pagination({ page, setPage, hasMore, pageSize = 25, total }: Pro
           disabled={!hasMore}
           onClick={() => setPage(page + 1)}
         >
-          Siguiente
+          {t("common.next")}
         </Button>
       </div>
     </div>

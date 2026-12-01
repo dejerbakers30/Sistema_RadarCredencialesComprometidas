@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { Badge } from "@/components/ui/badge";
 
 const TONES: Record<string, string> = {
@@ -8,5 +9,6 @@ const TONES: Record<string, string> = {
 };
 
 export function SeverityBadge({ value }: { value: string }) {
-  return <Badge className={TONES[value] ?? ""}>{value}</Badge>;
+  const { t } = useTranslation();
+  return <Badge className={TONES[value] ?? ""}>{t(`severity.${value}`, { defaultValue: value })}</Badge>;
 }

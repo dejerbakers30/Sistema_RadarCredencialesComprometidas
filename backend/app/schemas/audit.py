@@ -1,8 +1,9 @@
 # audit.py
 from datetime import datetime
+from ipaddress import IPv4Address, IPv6Address
 from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, field_validator
 
 
 class AuditLogRead(BaseModel):
@@ -16,8 +17,18 @@ class AuditLogRead(BaseModel):
     entidad: str | None
     entidad_id: str | None
     resultado: str
+    ip_origen: str | None = None
+    user_agent: str | None = None
     detalle: dict | None
+    hash_anterior: str | None = None
     hash_actual: str
+
+    @field_validator("ip_origen", mode="before")
+    @classmethod
+    def _coerce_ip(cls, v):
+        if isinstance(v, (IPv4Address, IPv6Address)):
+            return str(v)
+        return v
 
 
 class AuditLogWrite(BaseModel):

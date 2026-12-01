@@ -1,21 +1,9 @@
 import { Link, useLocation } from "react-router-dom";
 import { ChevronRight } from "lucide-react";
-
-const LABELS: Record<string, string> = {
-  dashboard: "Panel",
-  training: "Laboratorio IA",
-  leaks: "Filtraciones",
-  resets: "Contenciones",
-  reports: "Reportes",
-  audit: "Auditoría",
-  users: "Usuarios",
-  roles: "Roles",
-  sources: "Fuentes",
-  profile: "Perfil",
-  notifications: "Notificaciones",
-};
+import { useTranslation } from "react-i18next";
 
 export function Breadcrumbs() {
+  const { t } = useTranslation();
   const { pathname } = useLocation();
   const segments = pathname.split("/").filter(Boolean);
 
@@ -24,11 +12,11 @@ export function Breadcrumbs() {
   return (
     <nav aria-label="Breadcrumb" className="flex items-center gap-1 text-sm">
       <Link to="/dashboard" className="text-muted-foreground hover:text-foreground">
-        Inicio
+        {t("nav.home")}
       </Link>
       {segments.map((seg, i) => {
         const to = "/" + segments.slice(0, i + 1).join("/");
-        const label = LABELS[seg] ?? seg;
+        const label = t(`nav.${seg}`, { defaultValue: seg });
         const isLast = i === segments.length - 1;
         return (
           <span key={to} className="flex items-center gap-1">

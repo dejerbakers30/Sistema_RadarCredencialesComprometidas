@@ -1,5 +1,4 @@
 """Registro local de artefactos. PostgreSQL conserva la auditoría de acciones API."""
-import fcntl
 import hashlib
 import json
 import os
@@ -8,6 +7,12 @@ from contextlib import contextmanager
 from datetime import UTC, datetime
 from pathlib import Path
 from uuid import UUID
+
+try:
+    import fcntl
+except ImportError:
+    fcntl = None  # type: ignore[assignment]
+    import msvcrt
 
 
 def now():
@@ -51,11 +56,23 @@ def read_json(path: Path) -> dict:
 @contextmanager
 def exclusive_lock(name: str, blocking: bool = False):
     with (storage_root() / name).open("a+") as handle:
-        fcntl.flock(handle, fcntl.LOCK_EX | (0 if blocking else fcntl.LOCK_NB))
+        if fcntl is not None:
+            fcntl.flock(handle, fcntl.LOCK_EX | (0 if blocking else fcntl.LOCK_NB))
+        else:
+            try:
+                msvcrt.locking(handle.fileno(), msvcrt.LK_LOCK if blocking else msvcrt.LK_NBLCK, 1)
+            except OSError as exc:
+                raise BlockingIOError("Lock ocupado") from exc
         try:
             yield handle
         finally:
-            fcntl.flock(handle, fcntl.LOCK_UN)
+            if fcntl is not None:
+                fcntl.flock(handle, fcntl.LOCK_UN)
+            else:
+                try:
+                    msvcrt.locking(handle.fileno(), msvcrt.LK_UNLCK, 1)
+                except OSError:
+                    pass
 
 
 def list_records(kind: str) -> list[dict]:

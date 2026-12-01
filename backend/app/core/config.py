@@ -29,7 +29,7 @@ class Settings(BaseSettings):
     MFA_CHALLENGE_EXPIRE_MINUTES: int = 5
     PASSWORD_MIN_LENGTH: int = 12
     N8N_SERVICE_TOKEN: SecretStr | None = None
-    CORS_ORIGINS: list[str] = ["http://localhost:5173"]
+    CORS_ORIGINS: list[str] = ["http://localhost:5173", "http://127.0.0.1:5173"]
 
     # --- Base de datos ---
     DATABASE_URL: PostgresDsn

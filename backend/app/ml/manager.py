@@ -1,4 +1,3 @@
-import fcntl
 import os
 import subprocess
 import sys
@@ -6,9 +5,25 @@ import threading
 from pathlib import Path
 from uuid import uuid4
 
+try:
+    import fcntl
+except ImportError:
+    fcntl = None  # type: ignore[assignment]
+    import msvcrt
+
 from app.ml.datasets import load_dataset, partition
 from app.ml.schema import RunConfig
 from app.ml.storage import list_records, now, read_json, record_path, storage_root, write_json
+
+
+def _try_lock(handle) -> None:
+    if fcntl is not None:
+        fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    else:
+        try:
+            msvcrt.locking(handle.fileno(), msvcrt.LK_NBLCK, 1)
+        except OSError as exc:
+            raise BlockingIOError("Lock ocupado") from exc
 
 
 def runs():
@@ -16,7 +31,7 @@ def runs():
     # Un trabajador muerto libera flock incluso si el API se reinició.
     handle = (storage_root() / "training.lock").open("a+")
     try:
-        fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        _try_lock(handle)
     except BlockingIOError:
         return items
     else:
@@ -34,7 +49,7 @@ def runs():
 def start_run(dataset_id: str, config: RunConfig, actor: str):
     handle = (storage_root() / "training.lock").open("a+")
     try:
-        fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        _try_lock(handle)
     except BlockingIOError as exc:
         handle.close()
         raise ValueError("Ya hay un entrenamiento activo en este servidor.") from exc
@@ -47,11 +62,18 @@ def start_run(dataset_id: str, config: RunConfig, actor: str):
                   "phase": "Esperando trabajador"}
         directory = record_path("runs", identifier)
         write_json(directory / "record.json", record)
+        popen_kwargs: dict = {
+            "cwd": Path(__file__).parents[2],
+            "env": os.environ.copy(),
+            "stdout": subprocess.DEVNULL,
+            "stderr": subprocess.DEVNULL,
+        }
+        if os.name != "nt":
+            popen_kwargs["pass_fds"] = (handle.fileno(),)
+            popen_kwargs["start_new_session"] = True
         process = subprocess.Popen(
             [sys.executable, "-m", "app.ml.worker", identifier],
-            cwd=Path(__file__).parents[2], env=os.environ.copy(),
-            pass_fds=(handle.fileno(),), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-            start_new_session=True,
+            **popen_kwargs,
         )
         threading.Thread(target=process.wait, daemon=True).start()
         return record

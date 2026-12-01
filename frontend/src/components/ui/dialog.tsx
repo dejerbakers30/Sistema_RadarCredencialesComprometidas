@@ -8,7 +8,7 @@ export const DialogContent = ({ className, ...props }: DialogPrimitive.DialogCon
   <DialogPrimitive.Portal>
     <DialogPrimitive.Overlay className="fixed inset-0 bg-black/40 z-40" />
     <DialogPrimitive.Content
-      className={cn("fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 bg-background rounded-lg p-6 w-full max-w-md z-50", className)}
+      className={cn("fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 bg-background text-foreground border border-border shadow-xl rounded-lg p-6 w-full max-w-md z-50", className)}
       {...props}
     />
   </DialogPrimitive.Portal>

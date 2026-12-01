@@ -6,6 +6,7 @@ import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import App from "./App";
 import { queryClient } from "./lib/queryClient";
 import { ToastProvider } from "@/components/ui/toast";
+import "./i18n";
 import "./index.css";
 
 function ThemeController() {

@@ -19,7 +19,7 @@ class UserUpdate(BaseModel):
 class UserRead(BaseModel):
     model_config = ConfigDict(from_attributes=True)
     id: UUID
-    email: EmailStr
+    email: str
     nombre: str
     activo: bool
     mfa_enabled: bool
