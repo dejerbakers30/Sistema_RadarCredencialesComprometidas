@@ -1,0 +1,64 @@
+{
+  "dataset": "PWLDS",
+  "author": "Infinitode Pty Ltd",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "repository": "https://github.com/Infinitode/PWLDS",
+  "commit": "c16f18d080e41b54da727445d0505f2c74d53f6a",
+  "sampling": "Reservoir sample of 2000 per original class from at most the first 50000 rows per file, seed 20261120+class; not a random sample of all 15 million records.",
+  "mapping": {
+    "0": "Crítico",
+    "1": "Crítico",
+    "2": "Medio",
+    "3": "Bajo",
+    "4": "Bajo"
+  },
+  "files": [
+    {
+      "file": "pwlds_very_weak.csv",
+      "url": "https://raw.githubusercontent.com/Infinitode/PWLDS/c16f18d080e41b54da727445d0505f2c74d53f6a/pwlds_very_weak.csv",
+      "observed_rows": 50000,
+      "invalid": 0,
+      "sample_rows": 2000,
+      "prefix_sha256": "613f326a07d5bef50001c8d79451d4358b52429ac9e5142266b775ff8457189a",
+      "original_class": 0
+    },
+    {
+      "file": "pwlds_weak.csv",
+      "url": "https://raw.githubusercontent.com/Infinitode/PWLDS/c16f18d080e41b54da727445d0505f2c74d53f6a/pwlds_weak.csv",
+      "observed_rows": 50000,
+      "invalid": 0,
+      "sample_rows": 2000,
+      "prefix_sha256": "d303755bc33fa1eb360093a05b8ae9b4fb21bea8a5ba68cb08ee9f6bccbc974f",
+      "original_class": 1
+    },
+    {
+      "file": "pwlds_average.csv",
+      "url": "https://raw.githubusercontent.com/Infinitode/PWLDS/c16f18d080e41b54da727445d0505f2c74d53f6a/pwlds_average.csv",
+      "observed_rows": 50000,
+      "invalid": 0,
+      "sample_rows": 2000,
+      "prefix_sha256": "3a0bdd3d477ae99ec2b2870b180b2abd0f30121305c166dd4f072f070d29ed59",
+      "original_class": 2
+    },
+    {
+      "file": "pwlds_strong.csv",
+      "url": "https://raw.githubusercontent.com/Infinitode/PWLDS/c16f18d080e41b54da727445d0505f2c74d53f6a/pwlds_strong.csv",
+      "observed_rows": 50000,
+      "invalid": 0,
+      "sample_rows": 2000,
+      "prefix_sha256": "c2d02e962190638aa54f3629888d855d925a56999578adf1f1f40aa697b81bae",
+      "original_class": 3
+    },
+    {
+      "file": "pwlds_very_strong.csv",
+      "url": "https://raw.githubusercontent.com/Infinitode/PWLDS/c16f18d080e41b54da727445d0505f2c74d53f6a/pwlds_very_strong.csv",
+      "observed_rows": 50000,
+      "invalid": 0,
+      "sample_rows": 2000,
+      "prefix_sha256": "73c5762488c3c532b57da4c621680101c09d1203181bc215c83f6b8aee2052b7",
+      "original_class": 4
+    }
+  ],
+  "features_sha256": "4d76e90c479bfab3a053f7e6b12ced09dcd864624b4747e254c69fdc06b93ba8"
+}

@@ -85,3 +85,33 @@ La cuenta Owner de n8n se configura por separado en su interfaz.
 En **Análisis → Laboratorio IA** (`/training`) se pueden importar características sin contraseñas raw, revisar EDA, parametrizar M1/M2/M3, entrenar en un proceso independiente y comparar resultados trazables. El tema claro y oscuro se cambia desde el encabezado.
 
 La clasificación de debilidad es auxiliar: no invalida exposiciones confirmadas ni omite su contención. Los modelos de datos sintéticos solo verifican funcionamiento y no se activan. Consulta el [protocolo, requisitos y guía de uso](docs/MOTOR_ENTRENAMIENTO.md).
+
+## Dataset publicado y Motor en Python con Streamlit
+
+### Dataset utilizado (`dataset/`)
+
+El dataset derivado del benchmark público sintético [PWLDS de Infinitode](https://github.com/Infinitode/PWLDS/tree/c16f18d080e41b54da727445d0505f2c74d53f6a) (licencia **CC BY 4.0**) se incluye en el repositorio dentro de `dataset/`:
+
+- [`dataset/features.csv`](dataset/features.csv): 10 000 observaciones con las 8 características numéricas del esquema `password-features-v1`, clase de debilidad (`Bajo`, `Medio`, `Crítico`) y `group_id` opaco (sin contraseñas en texto claro ni datos personales).
+- [`dataset/provenance.json`](dataset/provenance.json) y [`dataset/manifest.json`](dataset/manifest.json): procedencia, mapeo de clases y hashes SHA-256 verificables.
+- [`dataset/ATTRIBUTION.txt`](dataset/ATTRIBUTION.txt): atribución oficial CC BY 4.0.
+- [`dataset/reference_run_record.json`](dataset/reference_run_record.json), `dataset/reference_features.npz` y `dataset/reference_partition.npz`: partición y registro de la corrida de referencia `90709911-241e-4104-988d-40102c02be1c` (ganador por validación: **M2 Random Forest**, macro F1 validación 95,55 %, prueba 93,83 %).
+
+### Ejecución local del motor en Streamlit
+
+```bash
+pip install -r requirements.txt
+streamlit run streamlit_app.py
+```
+
+### Despliegue gratuito en Streamlit Community Cloud
+
+1. Ingresar a https://share.streamlit.io con la cuenta de GitHub propietaria del repositorio.
+2. Seleccionar **Create app** → **Deploy a public app from GitHub**.
+3. Configurar:
+   - **Repository:** `dejerbakers30/Sistema_RadarCredencialesComprometidas`
+   - **Branch:** `main`
+   - **Main file path:** `streamlit_app.py`
+4. Hacer clic en **Deploy** (Streamlit Community Cloud instala automáticamente [`requirements.txt`](requirements.txt) y aplica [`.streamlit/config.toml`](.streamlit/config.toml)).
+
+> **URL desplegada (Streamlit):** _Actualizar con la URL generada en `https://<app>.streamlit.app` tras el despliegue._

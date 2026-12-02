@@ -1,0 +1,6 @@
+PWLDS — Infinitode Pty Ltd, 2024.
+Fuente: https://github.com/Infinitode/PWLDS/tree/c16f18d080e41b54da727445d0505f2c74d53f6a
+Licencia: Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+Cambios: selección reservoir de 2000 observaciones de cada prefijo de 50000; extracción de ocho características, huella de grupo y agrupación de cinco etiquetas en tres. No se distribuyen cadenas de contraseña.
+Datos sintéticos; no constituyen etiquetas de ataques ni de compromiso de cuentas.
