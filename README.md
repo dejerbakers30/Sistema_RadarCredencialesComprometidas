@@ -114,4 +114,4 @@ streamlit run streamlit_app.py
    - **Main file path:** `streamlit_app.py`
 4. Hacer clic en **Deploy** (Streamlit Community Cloud instala automáticamente [`requirements.txt`](requirements.txt) y aplica [`.streamlit/config.toml`](.streamlit/config.toml)).
 
-> **URL desplegada (Streamlit):** _Actualizar con la URL generada en `https://<app>.streamlit.app` tras el despliegue._
+> **URL desplegada (Streamlit):** https://sistemaradarcredencialescomprometidas-xbt9up2js4kccd2fdimvbw.streamlit.app/
